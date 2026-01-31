@@ -1,0 +1,48 @@
+body {
+  margin: 0;
+  background: #1a1a1a;
+  color: white;
+  overflow: hidden; /* Prevent scroll while dragging */
+  font-family: sans-serif;
+}
+
+.scene {
+  width: 200px;
+  height: 200px;
+  perspective: 600px; /* Gives the 3D depth */
+  margin: 100px auto;
+}
+
+.cube {
+  width: 100%;
+  height: 100%;
+  position: relative;
+  transform-style: preserve-3d;
+  transition: transform 0.1s; /* Smooth dragging */
+}
+
+.rubik-face {
+  position: absolute;
+  width: 196px;
+  height: 196px;
+  background: black;
+  border: 2px solid black;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  grid-template-rows: repeat(3, 1fr);
+  gap: 2px;
+}
+
+.sticker {
+  width: 100%;
+  height: 100%;
+  border-radius: 4px;
+}
+
+/* Position the 6 faces in 3D space */
+.face-F { transform: rotateY(  0deg) translateZ(100px); }
+.face-B { transform: rotateY(180deg) translateZ(100px); }
+.face-R { transform: rotateY( 90deg) translateZ(100px); }
+.face-L { transform: rotateY(-90deg) translateZ(100px); }
+.face-U { transform: rotateX( 90deg) translateZ(100px); }
+.face-D { transform: rotateX(-90deg) translateZ(100px); }
